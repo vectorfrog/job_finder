@@ -4,6 +4,21 @@ defmodule JobFinder do
   """
 
   @doc """
+  Starts the required applications for job scraping.
+  
+  ## Examples
+
+      iex> JobFinder.start()
+      :ok
+
+  """
+  def start do
+    {:ok, _} = Application.ensure_all_started(:venom)
+    {:ok, _} = Application.ensure_all_started(:oracle)
+    :ok
+  end
+
+  @doc """
   Hello world.
 
   ## Examples
